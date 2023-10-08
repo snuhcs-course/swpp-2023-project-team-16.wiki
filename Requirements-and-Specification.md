@@ -246,4 +246,4 @@ The “샤틀버스” app improves the quality of SNU shuttle bus users, by pro
 
 # 6. User Interface Requirements
 
-![Shattle_UI_Wireframe.png](resources/Shattle_UI_Wireframe.png)
+<img width="1717" alt="Shattle_UI_Wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/6fe0df08-6612-40bd-90a6-9383da08370b">
