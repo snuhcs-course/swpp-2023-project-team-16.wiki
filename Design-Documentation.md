@@ -5,8 +5,7 @@
 # System Design
 
 ## 1. System Architecture
-
-![system architecture.PNG](Design%20Documents%20d6e883bbb6804987b0a0061022e7cd9f/system_architecture.png)
+![system_architecture](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/4fe7f620-b025-4d14-85cd-4552abdbfc2c)
 
 ## 2. Class Diagrams and Data Models
 
@@ -15,12 +14,10 @@
 ### 2.1.1 Frontend
 
 1. Frontend Components
-    
-    ![components.png](Design%20Documents%20d6e883bbb6804987b0a0061022e7cd9f/components.png)
+![components](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/30ed6cb9-2854-4ca5-a082-7e9e72cfada7)
     
 2. Frontend Class Diagrams
-    
-    ![Class Diagram.png](Design%20Documents%20d6e883bbb6804987b0a0061022e7cd9f/Class_Diagram.png)
+![Class_Diagram](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/202bb81a-690d-4882-9992-8a0c92401736)
     
 3. Frontend Algorithm
     1. Navigation Bar
@@ -45,24 +42,26 @@
 
 ### 2.1.2 Backend
 
-
-
 1. ClassDiagram for Models
-![Untitled](Design%20Documents%20d6e883bbb6804987b0a0061022e7cd9f/Untitled.png)
+![Untitled](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/9980c643-457e-4ea5-8b6b-293936f1847b)
+
 
 2. ClassDiagram for Views(controllers)
+![Untitled 1](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/381accea-3266-4884-acdb-46502ef98169)
 
 [https://programmers-sosin.tistory.com/entry/Django-Django-클래스형-뷰-Class-Based-Views-1](https://programmers-sosin.tistory.com/entry/Django-Django-%ED%81%B4%EB%9E%98%EC%8A%A4%ED%98%95-%EB%B7%B0-Class-Based-Views-1)
 
 - 장고에서 클래스형 뷰 사용
 
-![Untitled](Design%20Documents%20d6e883bbb6804987b0a0061022e7cd9f/Untitled%201.png)
+
+
 
 ## 2.2. Data Models(Back)
 
 [https://dbdiagram.io/d/erd-651fd098ffbf5169f02a9e16](https://dbdiagram.io/d/erd-651fd098ffbf5169f02a9e16)
 
-![Untitled](Design%20Documents%20d6e883bbb6804987b0a0061022e7cd9f/Untitled%202.png)
+![Untitled 2](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/5c535a70-4438-4592-9392-114e4ca819ff)
+
 
 ## 2.3. View(Front)
 
@@ -92,10 +91,11 @@
 3. SNU Station Shuttle Chart
     - 이전의 데이터로부터 예상 혼잡도의 그래프를 보여준다
         - 그래프 레퍼런스
-            
-            ![제목 없음.png](Design%20Documents%20d6e883bbb6804987b0a0061022e7cd9f/%25EC%25A0%259C%25EB%25AA%25A9_%25EC%2597%2586%25EC%259D%258C.png)
-            
+            ![%EC%A0%9C%EB%AA%A9_%EC%97%86%EC%9D%8C](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/87081ba6-3b7f-4fbd-ad5c-081b80b9bb0a)
+
+
         - 그래프의 데이터는 주기적으로 업데이트된다
+
 4. Circular Shuttle
     - 현재 셔틀버스의 대략적인 위치를 교내 지도 위에 보여준다
     - 사용자가 새로고침 버튼을 클릭하면 업데이트된 셔틀버스의 위치를 받아오고 “Circular Shuttle” View를 Refresh한다
@@ -129,8 +129,7 @@
         
         choices...), add them here.
         
-
-![Untitled](Design%20Documents%20d6e883bbb6804987b0a0061022e7cd9f/Untitled%203.png)
+![Untitled 3](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/43f00106-0f37-4d97-a43b-f22ea94d6bbb)
 
 ### Functions for ML
 
