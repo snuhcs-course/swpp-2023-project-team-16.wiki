@@ -127,7 +127,7 @@
 
 ### API for GPS
 
-Google Maps API를 사용해 순환셔틀 기사님의 GPS 정보를 가져옴
+- Google Maps API를 사용해 순환셔틀 기사님의 GPS 정보를 가져옴
 
 
 # Testing Plan
