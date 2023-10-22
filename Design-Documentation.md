@@ -5,41 +5,40 @@
 # System Design
 
 ## 1. System Architecture
-![system_architecture](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/4fe7f620-b025-4d14-85cd-4552abdbfc2c)
+![system_architecture](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/76062959/43155a93-ae5c-43e9-981a-97d9d2077809)
 
 ## 2. Class Diagrams and Data Models
 
 ## 2.1. Class Diagrams
 
 ### 2.1.1 Frontend
-
-1. Frontend Components
-![components](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/30ed6cb9-2854-4ca5-a082-7e9e72cfada7)
+1. Frontend Class Diagrams
+![components](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/76062959/c1b6b8eb-2ab6-4b9c-963f-ab28f9141ae8)
     
-2. Frontend Class Diagrams
-![Class_Diagram](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/202bb81a-690d-4882-9992-8a0c92401736)
-    
-3. Frontend Algorithm
-    1. Navigation Bar
-        - onClickSNUStation() - “SNU Station Shuttle” View를 redirect한다
-        - onClickCircular() - “Circular Shuttle” View를 redirect한다
-        - onClickLostandFound() - “Lost and Found” View를 redirect한다
-        - onClickTimeTable() - “Time Table” View를 redirect한다
-    2. SNU Station Shuttle
-        - getCongestion() - GET ‘/dropoff/waiting-time’을 call하고 “congestion”, “time-to-wait”, “bus-to-wait” TextView를 업데이트한다
-        - onClickChart() - “SNU Station Shuttle Chart” View를 팝업 형태로 띄운다
-        - onClickInfo() - “Info” View를 팝업 형태로 띄운다
-        - onClickRefresh() - getCongestionSNUStation()을 call하고 “update time” TextView를 현재 시각으로 업데이트한다
+2. Frontend Components & Algorithm
+    1. MainActivity
+        - setupWithNavController(): Station, Circular, Lostnfound, Timetable  Fragment 를 각각 최상단 Fragment 로 설정하고 해당 뷰에 대한 네비게이션을 설정 (startDestination = Station, defaultNavHost = false)
+        - showInfo(): InfoFragment 를 Dialog 형태로 엶
+    2. StationFragment
+        - refreshData(): stationData 에서 refreshWaitingTimeData() 호출
+        - StationData.refreshWaitingTimeData(): `GET ‘/dropoff/waiting-time’` 을 call 하고 대기열 관련 데이터를 numberOfPeopleWaitingLine, numberOfNeededBus, waitingTimeInMin 에 저장,  *call 이 실패했다면 null 저장*
+        - showWaitingData(): 대기열 관련 데이터 정보를 현재 화면 visualView 와 textView 에 적용 (데이터가 유효하지 않은 경우 에러 Toast 출력)
+        - refreshVeiw(): refreshData() 와 showWaitingData() 를 수행 (refreshButton 이 클릭되었을 때, 또는 10초마다)
+        - showCart(): CongestionGraphFragment 를 Dialog 형태로 엶
     3. Circular Shuttle
-        - getShuttleGPS() - PUT ‘/circular/buses’를 call하고 “shuttle icon” Image의 화면 상의 위치를 업데이트한다
-        - onClickInfo() - “Info” View를 팝업 형태로 띄운다
-        - onClickRefresh() - getShuttleGPS()를 call하고 “update time” TextView를 현재 시각으로 업데이트한다
+        - customizeGoogleMap(): googleMap 시작 카메라 설정, showBusStopLocations(), showRoute() 호출
+        - showBusStopLocations(): googleMap 에 버스 정류장 위치 마커로 표시
+        - showRoute(): googleMap 에 순환셔틀 경로 polyline 으로 표시
+        - refreshData(): circularData 에서 refreshCurrentBusLocation() 호출
+        - CircularData.refreshCurrentBusLocation(): `GET ‘/circular/location’` 를 call하고 현재 순환셔틀버스들의 새 위치 보여줌
+        - showCurrentLocationsOfBus(): currentBusLocations 에 저장되어 있는 버스들의 위치를 googleMap 에 마커로 표시
+        - refreshView(): refreshData(), showCurrentLocationsOfBus() 호출 (refreshButton 이 클릭되었을 때, 또는 10초마다)
     4. Lost and Found
-        - onClickSearch(*keyword: string*) - GET ‘/lost-item?keyword=*keyword*’를 call하고 “Lost items” ListView를 업데이트한다
-        - onClickInfo() - “Info” View를 팝업 형태로 띄운다
+        - onClickSearch(*keyword: string*) - `GET ‘/lost-item?keyword=*keyword*’`를 call하고 “Lost items” ListView를 업데이트한다
     5. SNU Station Shuttle Chart
-        - getPredictedCongestionData() - GET ‘/dropoff/congestion-data’를 call하고 “predicted congestion” ChartView를 업데이트한다
+        - getPredictedCongestionData() - `GET ‘/dropoff/congestion-data’`를 call하고 “predicted congestion” ChartView를 업데이트한다
 
+   
 ### 2.1.2 Backend
 
 1. ClassDiagram for Models
@@ -163,3 +162,4 @@ Android Location API를 사용해 순화셔틀 기사님의 GPS 정보를 가져
 ## 3. Acceptance Test
 
 모든 Use Case(성공, 예외) 및 User Story 테스트
+***
