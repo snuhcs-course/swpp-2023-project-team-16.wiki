@@ -239,7 +239,7 @@ The “샤틀버스” app improves the quality of SNU shuttle bus users, by pro
 
 # 5. Non-functional Requirements
 
-- Congestion Update Latency: 셔틀버스 줄의 변동을 실시간으로 반영하기 위해 10초 이내로 업데이트 한다.
+- Congestion Update Latency: 셔틀버스 줄의 변동을 실시간으로 반영하기 위해 30초 이내로 업데이트 한다.
 - GPS Update Latency: 순환 셔틀의 위치는 10초 이내로 업데이트를 한다.
 - Scalability: 교내 셔틀의 사용자 수를 고려해 1000명의 동시 접속을 수용할 수 있는 서버를 사용해야한다.
 - Handling Out of Scope Problem: 교내 순환 셔틀이 루트를 벗어났을 때 앱에 표기되지 않도록 한다.
