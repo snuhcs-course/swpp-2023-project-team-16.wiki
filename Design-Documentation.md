@@ -1,6 +1,6 @@
 # Design Documents
  
-> v1.0 Init (10.08 00:00)
+> v1.1 After iter2 (10.22 18:30)
 
 # System Design
 
@@ -42,52 +42,43 @@
 ### 2.1.2 Backend
 
 1. ClassDiagram for Models
-![Untitled](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/9980c643-457e-4ea5-8b6b-293936f1847b)
+
+![Model ClassDiagram](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/76062959/f977ae88-33a5-43d5-97b0-963e8cbecc09)
 
 
 2. ClassDiagram for Views(controllers)
-![Untitled 1](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/381accea-3266-4884-acdb-46502ef98169)
-
-[https://programmers-sosin.tistory.com/entry/Django-Django-클래스형-뷰-Class-Based-Views-1](https://programmers-sosin.tistory.com/entry/Django-Django-%ED%81%B4%EB%9E%98%EC%8A%A4%ED%98%95-%EB%B7%B0-Class-Based-Views-1)
-
 - 장고에서 클래스형 뷰 사용
+![View ClassDiagram](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/76062959/0210a8e4-7dd8-44c4-9b76-6bc2ba5371c3)
 
 
 
-
-## 2.2. Data Models(Back)
-
-[https://dbdiagram.io/d/erd-651fd098ffbf5169f02a9e16](https://dbdiagram.io/d/erd-651fd098ffbf5169f02a9e16)
-
-![Untitled 2](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/5c535a70-4438-4592-9392-114e4ca819ff)
+## 2.2. Data Models(Backend)
+![ERD](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/76062959/1356262c-1798-495f-b2e8-f3a0f2143324)
 
 
 ## 2.3. View(Front)
 
 1. Navigation Bar
     - 화면 하단에 고정되어 있다
-    - 사용자들은 Navigation Bar의 버튼을 클릭해 화면의 콘텐츠를 바꾼다
+    - 사용자들은 Navigation Bar의 버튼을 클릭해 화면의 콘텐츠를 바꾼다.
     - Button “SNU Station Shuttle”
-        - 클릭하면 *onClickSNUStationShuttle()*을 call하고 “SNU Station Shuttle” View를 띄운다
+        - 클릭하면 “서울대입구” 화면으로 전환된다.
     - Button “Circular Shuttle”
-        - 클릭하면 *onClickCircularShuttle()*을 call하고 “Circular Shuttle” View를 띄운다
+        - 클릭하면 “순환셔틀” 화면으로 전환된다.
     - Button “Lost and Found”
-        - 클릭하면 *onClickLostandFound()*를 call하고 “Lost and Found” View를 띄운다
+        - 클릭하면 “분실물센터” 화면으로 전환된다.
     - Button “Time Table”
-        - 클릭하면 *onClickTimeTable()*을 call하고 “Time Table” View를 띄운다
-2. SNU Station Shuttle
-    - 사용자가 앱을 실행하면 가장 먼저 보게 된다
-    - 서울대입구행 셔틀버스의 줄의 혼잡도를 다음 세 가지 지표로 보여준다
-        - 줄에 서 있는 사람의 수
+        - 클릭하면 “시간표” 화면으로 전환된다.
+2. 서울대입구
+    - 사용자가 앱을 실행하면 가장 먼저 보게 된다.
+    - 서울대입구행 셔틀버스의 줄의 혼잡도를 다음 세 가지 지표로 보여준다.
         - 셔틀버스 탑승까지 걸리는 예상시간
         - 셔틀버스 탑승까지 보내야 하는 버스의 수
-    - 혼잡도의 마지막 업데이트 시각과 업데이트 방법을 TextView로 보여준다
-    - 사용자가 새로고침 버튼을 클릭하면 업데이트된 혼잡도 데이터를 받아오고 “SNU Station Shuttle” View를 Refresh한다
+        - 대기열에 서 있는 사람의 대략적인 인원
+    - 사용자가 새로고침 버튼을 클릭하거나, 일정 시간이 지날 때마다 대기열 데이터를 다시 받아오고 화면에 표시되는 정보를 새로고침한다.
     - Button “Chart”
-        - 클릭하면 *onClickChart()*를 call하고 “SNU Station Shuttle Chart” View를 팝업으로 띄운다
-    - Button “Info”
-        - 클릭하면 *onClickInfo()*를 call하고 “Info” View를 팝업으로 띄운다
-3. SNU Station Shuttle Chart
+        - 클릭하면 “Congestion Graph” 를 Dialog 로 띄운다.
+3. 혼잡도 그래프 (Dialog)
     - 이전의 데이터로부터 예상 혼잡도의 그래프를 보여준다
         - 그래프 레퍼런스
             ![%EC%A0%9C%EB%AA%A9_%EC%97%86%EC%9D%8C](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/87081ba6-3b7f-4fbd-ad5c-081b80b9bb0a)
@@ -95,71 +86,64 @@
 
         - 그래프의 데이터는 주기적으로 업데이트된다
 
-4. Circular Shuttle
-    - 현재 셔틀버스의 대략적인 위치를 교내 지도 위에 보여준다
-    - 사용자가 새로고침 버튼을 클릭하면 업데이트된 셔틀버스의 위치를 받아오고 “Circular Shuttle” View를 Refresh한다
-    - 사용자들은 이미지 안에 적혀있는 정류장 간 소요시간을 보고 셔틀도착 시간을 예상할 수 있다
-    - Button “Info”
-        - 클릭하면 *onClickInfo()*를 call하고 “Info” View를 팝업으로 띄운다
-5. Lost and Found
+4. 순환셔틀
+    - 현재 셔틀버스의 위치를 지도 위에 보여준다. 지도에는 정류장과 노선도가 표시되어 있다.
+    - 사용자가 새로고침 버튼을 클릭하거나, 일정 시간이 지날 때마다 셔틀버스의 위치 정보를 다시 받아오고 화면에 표시되는 현재 셔틀버스의 위치를 업데이트한다.
+    - 사용자들은 지도 안에 적혀있는 정류장 간 소요시간을 보고 셔틀버스의 도착 시간을 예상할 수 있다.
+5. 분실물센터
     - 분실물의 목록을 보여준다
     - EditText “Search Keyword”
         - 사용자가 검색하고 싶은 단어를 입력할 수 있다
     - Button “Search”
         - 클릭하면 *onClickSearch()*를 call하고 “Search Keyword” EditText에 입력한 Text를 포함하고 있는 분실물 목록을 보여준다
-    - Button “Info”
-        - 클릭하면 *onClickInfo()*를 call하고 “Info” View를 팝업으로 띄운다
-6. Time Table
+6. 시간표
     - Image “SNU Shuttle Time Table”
         - 서울대입구행 셔틀버스 시간표를 보여준다
     - Image “Circular Shuttle Time Table”
         - 순환 셔틀버스 시간표를 보여준다
-7. Info
-    - 캠퍼스 관리과, 관악캠퍼스 분실물센터의 위치와 연락처를 보여준다
+7. Info (Dialog)
+    - 캠퍼스 관리과, 관악캠퍼스 분실물센터의 위치와 연락처를 보여준다.
+
 
 ## 3. Implementation Details
 
-- Implementation Details
-    - Explain the **APIs** mentioned in the “System Architecture.”
-    - Specify any **external libraries** you're using.
-    - If you have anything else you wish to clarify about your system (e.g.:
+### API List
         
-        specific scheduling algorithm to reduce response latency, specific design
-        
-        choices...), add them here.
-        
-![Untitled 3](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/43f00106-0f37-4d97-a43b-f22ea94d6bbb)
+![APIlist](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/76062959/080bc66e-49fb-4124-b51d-81a8cb3d381b)
 
 ### Functions for ML
 
-Yolov8(pytorch) 모델로 object detection task 수행 (Django 내부에서 실행)
+- Detr, Yolov8 중 성능이 좋은 모델을 선택
+- Yolov8(pytorch) 모델로 object detection task 수행 (외부 ML 서버 사용하여 inference 수행)
+- 전체 queue를 하나로 인식하는 annotation을 가진 데이터 셋 구축 후, 이에 대응하는 사람 수와 labeling하여 training을 진행
 
-파이토치 + 장고 깃헙: [https://github.com/stefanbschneider/pytorch-django](https://github.com/stefanbschneider/pytorch-django)
+### ML Reference
+- 파이토치 + 장고 깃헙: https://github.com/stefanbschneider/pytorch-django
+- Yolov8 깃헙: https://github.com/ultralytics/ultralytics
+- 파이토치 사용법: https://stefanbschneider.github.io/blog/pytorch-django
+- Detr 깃헙: https://github.com/facebookresearch/detr
+- Detr custom dataset 제작: https://blog.roboflow.com/train-detr-on-custom-dataset/
 
-Yolov8 깃헙: [https://github.com/ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)
-
-파이토치 사용법: [https://stefanbschneider.github.io/blog/pytorch-django](https://stefanbschneider.github.io/blog/pytorch-django)
 
 ### API for GPS
 
-Android Location API를 사용해 순화셔틀 기사님의 GPS 정보를 가져옴.
+Google Maps API를 사용해 순환셔틀 기사님의 GPS 정보를 가져옴
 
-실습과 동일하게 getLastLocation(), requestLocationUpdates() 함수를 이용
 
 # Testing Plan
 
 ## 1. Unit Test
 
-- Coverage Goal: 90%
+- Coverage Goal: 80%
 - Framework
-    - Android Java: Junit
+    - Android Java: junit, mockito
     - Django: python.unittest
 
 ## 2. Integration Test
 
-- Framework
+- 시스템의 모든 컴포넌트가 잘 동작하는지 테스트
 
 ## 3. Acceptance Test
 
-모든 Use Case(성공, 예외) 및 User Story 테스트
+- 모든 Use Case(성공, 예외) 및 User Story 테스트
 ***
