@@ -1,6 +1,6 @@
 # Requirements & Specifications
 
-> v1.0 Init (10.08 00:00)
+> v1.1 After iteration2 (10.22 18:00)
 
 # 1. Project Abstract
 
