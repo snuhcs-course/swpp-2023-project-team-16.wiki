@@ -97,10 +97,8 @@
     - Button “Search”
         - 클릭하면 *onClickSearch()*를 call하고 “Search Keyword” EditText에 입력한 Text를 포함하고 있는 분실물 목록을 보여준다
 6. 시간표
-    - Image “SNU Shuttle Time Table”
-        - 서울대입구행 셔틀버스 시간표를 보여준다
-    - Image “Circular Shuttle Time Table”
-        - 순환 셔틀버스 시간표를 보여준다
+    - Image “Shuttle Bus Time Table”
+        - 학교에서 운영하는 셔틀 버스에 대한 시간표를 보여준다 
 7. Info (Dialog)
     - 캠퍼스 관리과, 관악캠퍼스 분실물센터의 위치와 연락처를 보여준다.
 
