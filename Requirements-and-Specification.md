@@ -1,6 +1,12 @@
 # Requirements & Specifications
 
-> v1.1 After iteration2 (10.22 18:00)
+Rev. 2023/10/22 18:00 ver 1.1 (By Siyeon Kim)
+
+- Update GPS update latency
+
+Rev. 2023/10/08 23:00 ver 1.0 (By Hyunjae Roh)
+
+init
 
 # 1. Project Abstract
 
