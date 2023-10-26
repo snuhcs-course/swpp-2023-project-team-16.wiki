@@ -1,4 +1,5 @@
 # Design Documents
+
 Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 - Update Google Maps position in System Architecture
 - Update Frontend Class Diagram
@@ -8,6 +9,9 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 - Remove redundant APIs
 - Update ML & GPS implementation details
 - Update test coverage goal
+
+Rev. 2023/10/08 23:00 ver 1.0 (By Hyunjae Roh)
+- init
 
 # System Design
 
