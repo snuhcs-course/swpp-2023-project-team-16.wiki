@@ -1,6 +1,13 @@
 # Design Documents
- 
-> v1.1 After iter2 (10.22 18:30)
+Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
+- Update Google Maps position in System Architecture
+- Update Frontend Class Diagram
+- Update Frontend Components & Algorithm
+- Update Backend Class Diagram (models / views)
+- Update Front View (naming)
+- Remove redundant APIs
+- Update ML & GPS implementation details
+- Update test coverage goal
 
 # System Design
 
