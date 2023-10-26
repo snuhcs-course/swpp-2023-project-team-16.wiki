@@ -6,7 +6,7 @@ Rev. 2023/10/22 18:00 ver 1.1 (By Siyeon Kim)
 
 Rev. 2023/10/08 23:00 ver 1.0 (By Hyunjae Roh)
 
-init
+- init
 
 # 1. Project Abstract
 
