@@ -135,8 +135,8 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 ## 3. Implementation Details
 
 ### API List
+![%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2023-11-05_190520](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/48a5f258-00f0-424c-9f1d-669e06328420)
 
-![스크린샷 2023-11-05 190520.png](Design%20Documents%20v3%207dd03792f9b748e0a1b855916deb7129/%25EC%258A%25A4%25ED%2581%25AC%25EB%25A6%25B0%25EC%2583%25B7_2023-11-05_190520.png)
 
 ### Functions for ML
 
