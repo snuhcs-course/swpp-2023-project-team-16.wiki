@@ -132,47 +132,47 @@ The “샤틀버스” app improves the quality of SNU shuttle bus users, by pro
 
 ### 4.2.1 Story 1: Which bus should I take to go home?
 
-- As a: 설입 셔틀을 이용하려는 학생
-- I can: 설입 셔틀 페이지에서 대기열에 관한 다양한 정보 얻기
-- So that: 하교 수단으로 설입 셔틀을 이용할 지 말 지, 또는 언제 이용할 지 선택 가능
+- As a: Student intending to use the drop-off shuttle
+- I can: Obtain various information about the waiting queue on the drop-off shuttle page
+- So that: I can decide whether to use the late-night shuttle as my means of returning home, and when to use it.
 - Acceptance Criteria
-    - Scenario 1: 사용자가 하교 준비를 하며 대기열 현황을 계속 업데이트한다.
-        - Given: 설입 셔틀 페이지
-        - When: 사용자가 화면 하단의 새로고침 버튼을 누를 때마다
-        - Then: 짧은 간격마다 계속 대기열 데이터가 업데이트됨
+    - Scenario 1: The user continuously updates the waiting queue status while preparing to return home.
+        - Given: Drop-off shuttle page.
+        - When: The user clicks the refresh button at the bottom of the screen.
+        - Then: The updated waiting queue data is displayed on the screen.
 
 ### 4.2.2 Story 2: Where the bus stop should I go?
 
-- As a: 순환셔틀을 이용하려는 학생
-- I can: 순환셔틀 위치정보 얻기
-- So that: 어느 정류장에 가는 게 더 좋은지, 뛰어가야 하는지 판단 가능
+- As a: A student intending to use the circular shuttle service
+- I can:  Obtain information on the circular shuttle's current location and my own location
+- So that: I can determine which station to go to catch the shuttle and assess if I need to rush based on the bus's location.
 - Acceptance Criteria
-    - Scenario: 사용자가 다음 수업이 있는 건물에 갈 준비를 하며 셔틀 위치를 계속 업데이트한다.
-        - Given: 순환셔틀 페이지
-        - When: 사용자가 화면 하단의 새로고침 버튼을 누를 때마다
-        - Then: 초 단위로 계속 위치 데이터가 업데이트됨
+    - Scenario: The user prepares to go to the building for the next class and continuously updates the shuttle's location.
+        - Given: The shuttle tracking page.
+        - When: The user clicks the refresh button at the bottom of the screen.
+        - Then: The updated data on the shuttle's location is displayed on the app.
 
 ### 4.2.3 Story 3: I want to see the timetable of shuttles
 
-- As a: 셔틀버스의 시간표가 궁금한 학생
-- I can: 시간표 확인
-- So that: 어느 시간에 셔틀을 타는 게 효율적인지 판단 가능, 오늘 학교에서 밤을 샌다면 내일 몇 시부터 셔틀을 이용할 수 있는지 확인 가능
+- As a: Student curious about the shuttle bus timetable
+- I can: Check the timetable
+- So that: I can judge when it is efficient to take the shuttle, and if I stay late at school today, I can check when the shuttle will be available starting tomorrow.
 - Acceptance Criteria
-    - Scenario: 사용자가 시간표를 확인한다.
+    - Scenario: The user checks the timetable.
         - Given: A user is in app
         - When: a user clicks on timetable tab
         - Then: the app displays time table for the corresponding bus.
 
 ### 4.2.4 Story 4: I need help. Where should I contact?
 
-- As a: 셔틀버스 및 분실물과 관련된 문의사항이 있는 학생
-- I can: Info 확인
-- So that: 분실물을 찾으러 갈 때 가야하는 곳 및 연락해야 하는 번호 확인 가능
+- As a: Student with inquiries about shuttle buses and lost items
+- I can: Check information
+- So that: I can find contact numbers for shuttle-related inquiries, the lost and found center's location, and the lost and found center's phone number.
 - Acceptance Criteria
-    - Scenario: 사용자가 Info 를 확인한다.
+    - Scenario: The user checks information.
         - Given: A user is in app.
-        - When: a user clicks information button,
-        - Then: the app displays contact information for the lost center.
+        - When: a user clicks information button.
+        - Then: The app displays contact information for the shuttle and the lost and found center.
 
 # 5. Non-functional Requirements
 
