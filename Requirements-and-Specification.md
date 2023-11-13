@@ -132,7 +132,7 @@ The “샤틀버스” app improves the quality of SNU shuttle bus users, by pro
 
 ### 4.2.1 Story 1: Which bus should I take to go home?
 
-- As a: 사용자/설입 셔틀을 이용하려는 학생
+- As a: 설입 셔틀을 이용하려는 학생
 - I can: 설입 셔틀 페이지에서 대기열에 관한 다양한 정보 얻기
 - So that: 하교 수단으로 설입 셔틀을 이용할 지 말 지, 또는 언제 이용할 지 선택 가능
 - Acceptance Criteria
@@ -143,7 +143,7 @@ The “샤틀버스” app improves the quality of SNU shuttle bus users, by pro
 
 ### 4.2.2 Story 2: Where the bus stop should I go?
 
-- As a: 사용자/순환셔틀을 이용하려는 학생
+- As a: 순환셔틀을 이용하려는 학생
 - I can: 순환셔틀 위치정보 얻기
 - So that: 어느 정류장에 가는 게 더 좋은지, 뛰어가야 하는지 판단 가능
 - Acceptance Criteria
@@ -154,7 +154,7 @@ The “샤틀버스” app improves the quality of SNU shuttle bus users, by pro
 
 ### 4.2.3 Story 3: I want to see the timetable of shuttles
 
-- As a: 사용자/셔틀버스의 시간표가 궁금한 학생
+- As a: 셔틀버스의 시간표가 궁금한 학생
 - I can: 시간표 확인
 - So that: 어느 시간에 셔틀을 타는 게 효율적인지 판단 가능, 오늘 학교에서 밤을 샌다면 내일 몇 시부터 셔틀을 이용할 수 있는지 확인 가능
 - Acceptance Criteria
@@ -165,7 +165,7 @@ The “샤틀버스” app improves the quality of SNU shuttle bus users, by pro
 
 ### 4.2.4 Story 4: I need help. Where should I contact?
 
-- As a: 사용자/셔틀버스나 분실물과 관련된 문의사항이 있는 학생
+- As a: 셔틀버스 및 분실물과 관련된 문의사항이 있는 학생
 - I can: Info 확인
 - So that: 분실물을 찾으러 갈 때 가야하는 곳 및 연락해야 하는 번호 확인 가능
 - Acceptance Criteria
