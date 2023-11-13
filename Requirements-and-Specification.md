@@ -1,5 +1,8 @@
 # Requirements & Specifications v3
 
+Rev. 2023/11/11 22:00 ver 1.3.1 (By Sunwoo Hong)
+- Update User Story
+
 Rev. 2023/11/05 23:00 ver 1.2 (By Hyunjae Roh)
 
 - Delete contents associated with ‘Lost&Found’
