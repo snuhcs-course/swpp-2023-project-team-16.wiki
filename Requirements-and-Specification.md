@@ -1,7 +1,9 @@
-# Requirements & Specifications v3
+# Requirements & Specifications v4
 
-Rev. 2023/11/11 22:00 ver 1.3.1 (By Sunwoo Hong)
+Rev. 2023/11/19 23:00 ver 1.3 (By Sunwoo Hong)
+
 - Update User Story
+- Update User Interface Requirements
 
 Rev. 2023/11/05 23:00 ver 1.2 (By Hyunjae Roh)
 
@@ -147,7 +149,7 @@ The “샤틀버스” app improves the quality of SNU shuttle bus users, by pro
 ### 4.2.2 Story 2: Where the bus stop should I go?
 
 - As a: A student intending to use the circular shuttle service
-- I can:  Obtain information on the circular shuttle's current location and my own location
+- I can: Obtain information on the circular shuttle's current location and my own location
 - So that: I can determine which station to go to catch the shuttle and assess if I need to rush based on the bus's location.
 - Acceptance Criteria
     - Scenario: The user prepares to go to the building for the next class and continuously updates the shuttle's location.
@@ -164,9 +166,9 @@ The “샤틀버스” app improves the quality of SNU shuttle bus users, by pro
     - Scenario: The user checks the timetable.
         - Given: A user is in app
         - When: a user clicks on timetable tab
-        - Then: the app displays time table for the corresponding bus.
+        - Then: the app displays time table for the shuttle.
 
-### 4.2.4 Story 4: I need help. Where should I contact?
+### 4.2.4 Story 4: I need a help. Where should I contact?
 
 - As a: Student with inquiries about shuttle buses and lost items
 - I can: Check information
@@ -174,7 +176,7 @@ The “샤틀버스” app improves the quality of SNU shuttle bus users, by pro
 - Acceptance Criteria
     - Scenario: The user checks information.
         - Given: A user is in app.
-        - When: a user clicks information button.
+        - When: A user clicks information button.
         - Then: The app displays contact information for the shuttle and the lost and found center.
 
 # 5. Non-functional Requirements
@@ -185,4 +187,5 @@ The “샤틀버스” app improves the quality of SNU shuttle bus users, by pro
 - Handling Out of Scope Problem: 교내 순환 셔틀이 루트를 벗어났을 때 앱에 표기되지 않도록 한다.
 
 # 6. User Interface Requirements
-<img width="1312" alt="Shattle_UI_Wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/c3896591-3965-49e4-9ffe-a33fb95a4224">
+
+![Shattle_UI_Wireframe.png](Requirements%20&%20Specifications%20v4%20695af1bde71f48ec9b8532c4b536978d/Shattle_UI_Wireframe.png)
