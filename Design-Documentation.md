@@ -1,4 +1,12 @@
-# Design Documents v3
+# Design Documents v4
+
+Rev. 2023/11/19 23:00 ver 1.3 (By Sunwoo Hong)
+
+- Update System Architecture
+- Update Frontend Class Diagram, Components & Algorithm, View
+- Update Backend Class Diagram, Models
+- Implementation Details
+- Update Testing Plan
 
 Rev. 2023/11/05 23:00 ver 1.2 (By Hyunjae Roh)
 
@@ -20,7 +28,8 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 # System Design
 
 ## 1. System Architecture
-![KakaoTalk_20231030_223102053](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/cf79d658-20ba-4eec-b722-6b8afa3bcfe7)
+
+![system architecture2](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/90681024/c947ba8b-d87a-4c8d-ab43-0e649f3d4f7c)
 
 ## 2. Class Diagrams and Data Models
 
@@ -30,8 +39,7 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 
 1. Frontend Class Diagrams
     
-![Class_Diagram_v2](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/05c61681-fc86-4f84-bc75-40dea62cac1b)
-
+    ![ClassDiagram drawio](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/90681024/df710448-2d8c-4872-aa06-94f41e60669b)
     
 2. Frontend Components & Algorithm
     - **MainActivity**
@@ -41,7 +49,7 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
         - **DataSource**
             - sharedPreference 에 currentLine, currentLine_prev 저장. currentLine_prev 는 currentLine 의 값이 유효하지 않을 때 화면에 표시하기 위한 리소스
         - **Repository**
-            - refreshCurrentLine(): 서버 call GET ‘/dropoff/waiting-time’ 을 수행하고 DataSource 에 저장. call 이 유효하지 않은 경우 ERROR-VALUE 를 저장
+            - refreshCurrentLine(): 서버 call GET ‘/dropoff/waiting-time’ 을 수행하고 DataSource 에 저장. call 이 유효하지 않은 경우 ERROR-VALUE 를 저장. call 이 끝나면 callback.onComplete() 나 callback.onFailure() 를 호출하여 ViewModel 에 알림.
         - **UseCase**
             - refreshData(): Repository 의 refreshCurrentLine() 호출
             - getCurrentLine(): DataSource 의 currentLine 반환
@@ -50,44 +58,51 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
             - isNoShuttle(): DataSource 의 currentLine 이 유효한 값인지 확인 (셔틀이 운행 종료되어서 Error-Value  -1 이 저장되어있는지 확인)
         - **ViewModel**
             - getUIState(): uiState 반환
-            - getData(): DataSource 의 CurrentLine 데이터가 유효한 값인지 확인. 유효하다면 데이터를 UIState 에 저장. 유효하지 않다면 이전 데이터 (CurrentLine_prev, 화면에 표시할 수 있는 데이터) 를 저장하고 유효하지 않은 이유에 대해 showToastMessage() 호출
-            - notifyRefresh(): UseCase 의 refreshData() 호출
+            - getNetworkRequestStatus()*:* networkRequestStatus 반환
             - getToastMessage(): toastMessage 반환
+            - notifyRefresh(): UseCase 의 refreshData() 호출
+            - getData(): DataSource 의 CurrentLine 데이터가 유효한 값인지 확인. 유효하다면 데이터를 UIState 에 저장. 유효하지 않다면 이전 데이터 (CurrentLine_prev, 화면에 표시할 수 있는 데이터) 를 저장하고 유효하지 않은 이유에 대해 showToastMessage() 호출
             - showToastMessage(): toastMessage 의 value 설정
         - **UI**
             - updateUI(): changeTextView(), changeVisualView, changeUpdatedTime() 호출
             - changeTextView(): UIState 에 저장되어 있는 값들로 화면 text 변경 (숫자 bold)
-            - changeVisualView(): ConstraintLayout 위에 imgv_man 의 bias 설정. numPeople 을 기반으로 화면의 사람 이미지가 좌우로 이동
+            - changeVisualView():
+                - ConstraintLayout 위에 imgv_man 의 bias 설정. numPeople 을 기반으로 화면의 사람 이미지가 좌우로 이동
+                - 해당 사람 이미지 animation 설정. (깜박거리게)
+                - 남은 버스 대수만큼 해당 버스 이미지 색상 변경
             - changeUpdatedTime(): 새로고침 버튼 하단의 업데이트 시간 변경
-        - **Handler**: 일정 시간 마다 자동으로 데이터를 업데이트하기 위한 component. 30초마다 ViewModel 의 notifyRefresh(), getData() 호출
-        - **bt_refresh.setOnClickListener()**: 새로고침 버튼이 눌러질 때 데이터를 업데이트. ViewModel 의 notifyRefresh(), getData() 호출
+        - **Handler, refreshRunnable**: 일정 시간 마다 자동으로 데이터를 업데이트하기 위한 component. 30초마다 ViewModel 의 notifyRefresh() 호출
+        - **bt_refresh.setOnClickListener()**: 새로고침 버튼이 눌러질 때 데이터를 업데이트. ViewModel 의 notifyRefresh() 호출
+    
     - **CircularFragment**
         - **DataSource**
             - sharedPreference 에 runningBuses, runningBuses_prev 저장. runningBuses_prev 는 runningBuses 의 값이 유효하지 않을 때 화면에 표시하기 위한 리소스
         - **Repository**
-            - refreshRunningBuses(): 서버 call GET ‘/circular/location’ 을 수행하고 DataSource 에 저장. call 이 유효하지 않은 경우 numBusesRunning 에 ERROR-VALUE 를 저장
+            - refreshRunningBuses(): 서버 call GET ‘/circular/location’ 을 수행하고 DataSource 에 저장. call 이 유효하지 않은 경우 numBusesRunning 에 ERROR-VALUE 를 저장. call 이 끝나면 callback.onComplete() 나 callback.onFailure() 를 호출하여 ViewModel 에 알림.
         - **UseCase**
             - refreshData(): Repository 의 refreshRunningBuses() 호출
             - getRunningBuses(): DataSource 의 runningBuses 반환
             - getRunningBuses_prev(): DataSource 의 runningBuses_prev 반환
             - getErrorId(): DataSource 의 runningBuses 의 numBusesRunning 반환. (서버 호출이 실패했다면  Error-Value -3/-4/-5 가 반환됨)
         - **ViewModel**
-            - setGoogleMap(): _googleMap 의 value 설정
             - getUIState(): uiState 반환
+            - getNetworkRequestStatus()*:* networkRequestStatus 반환
+            - getGpsTrackingStatus()*:* gpsTrackingStatus 반환
+            - getToastMessage(): toastMessage 반환
             - getData(): DataSource 의 RunningBuses 데이터가 유효한 값인지 확인. 유효하다면 데이터를 UIState 에 저장. 만약 현재 운행중인 셔틀이 없어서 numBusesRunning 가 0 이라면 해당사항에 대해 showToastMessage() 호출. 데이터가 유효하지 않다면 이전 데이터 (runningBuses_prev, 화면에 표시할 수 있는 데이터) 를 저장하고 유효하지 않은 이유에 대해 showToastMessage() 호출.
             - notifyRefresh(): UseCase 의 refreshData() 호출
-            - getToastMessage(): toastMessage 반환
             - showToastMessage(): toastMessage 의 value 설정
-        
         - **UI**
-            - updateUI(): showCurrentLocationsOfBus(), changeUpdatedDateTime() 호출
-            - showCurrentLocationsOfBus(): 현재  UIState 값에 저장되어있는 버스들의 위치를 GoogleMap 에 Marker 로 표시
+            - updateUI(): drawCurrentLocationsOfBus(), changeUpdatedDateTime() 호출
+            - drawCurrentLocationsOfBus(): 현재  UIState 값에 저장되어 있는 버스들의 위치를 GoogleMap 에 표시
             - changeUpdatedTime(): 새로고침 버튼 하단의 업데이트 시간 변경
-            - customizeGoogleMap(): GoogleMap 의 시작 화면 (위치, zoomLevel) 설정. showBusStopLocations(), showRoute() 호출
-            - showBusStopLocations(): 버스 정류장들의 위치를 GoogleMap 에 Marker 로 표시
-            - showRoute(): 셔틀버스의 경로를 GoogleMap 에 PolyLine 으로 표시
-        - **Handler**: 일정 시간 마다 자동으로 데이터를 업데이트하기 위한 component. 30초마다 ViewModel 의 notifyRefresh(), getData() 호출
-        - **bt_refresh.setOnClickListener()**: 새로고침 버튼이 눌러질 때 데이터를 업데이트. ViewModel 의 notifyRefresh(), getData() 호출
+            - drawUserLocation(): 사용자의 현재 위치를 GoogleMap 에 표시
+            - customizeGoogleMap(): GoogleMap 의 시작 화면 (위치, zoomLevel, 경계) 설정. 버스 경로와 버스 정류장 표시
+        - **Handler, refreshRunnable**: 일정 시간 마다 자동으로 데이터를 업데이트하기 위한 component. 30초마다 ViewModel 의 notifyRefresh() 호출
+        - **bt_refresh.setOnClickListener()**: 새로고침 버튼이 눌러질 때 데이터를 업데이트. ViewModel 의 notifyRefresh() 호출
+        - **bt_gps.setOnClickListener()**: toggleUserLocationTracking() 호출
+        - **toggleUserLocationTracking():** 현재 유저 위치를 추적중인 경우 stopLocationTracking() 호출, 아니면 startLocationTracking() 호출
+        - **startLocationTracking()**: locationRequest 를 시작하고 해당 locationResult 에 대해 UI 의 drawUserLocation() 호출.
     - **TimetableFragment**
     - **InfoDialog**
         - **closeButton**: Dialog 를 닫기 위한 버튼
@@ -95,14 +110,18 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 ### 2.1.2 Backend
 
 1. ClassDiagram for Models
-![Untitled](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/0055c256-0aec-49d1-91ad-dca0c83e6399)
 
+![Untitled](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/90681024/68792c77-e47c-4b7d-8307-a55002bf6e8f)
 
-2. ClassDiagram for Views(controllers)
-![Untitled 1](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/d46dd2b7-d522-4217-a0aa-dc4340beb5b3)
+1. ClassDiagram for Views(controllers)
+
+![Untitled 1](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/90681024/e87e03fb-76f9-4ea9-ba88-a02f8c73273c)
+
 
 ## 2.2. Data Models(Back)
-![Untitled 2](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/cac29bf7-57ac-4607-9f14-52d2098b7232)
+
+![Untitled 2](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/90681024/55802a8f-b2bd-47cd-b609-fdbd6eba88a1)
+
 
 ## 2.3. View (Front)
 
@@ -135,16 +154,19 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 ## 3. Implementation Details
 
 ### API List
-![%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2023-11-05_190520](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/48a5f258-00f0-424c-9f1d-669e06328420)
+
+![Untitled 3](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/90681024/481e36ff-be60-4c68-ba65-c64100d14d3c)
 
 
 ### Functions for ML
 
-Detr, Yolov8 중 성능이 좋은 모델을 선택
+Detr, Yolov8 중 inference time이 짧은 yolov8을 사용(훈련 후 confidence score에는 큰 차이 없음) 
 
 Yolov8(pytorch) 모델로 object detection task 수행 (외부 ML 서버 사용하여 inference 수행)
 
 전체 queue를 하나로 인식하는 annotation을 가진 데이터 셋 구축 후, 이에 대응하는 사람 수와 labeling하여 training을 진행
+
+줄이 꺾어진 것은 ‘queue2’로 labeling하여 따로 detection 후 사람 수를 다르게 fitting
 
 ### ML Reference
 
@@ -156,7 +178,9 @@ Yolov8 깃헙: [https://github.com/ultralytics/ultralytics](https://github.com/u
 
 Detr 깃헙: [https://github.com/facebookresearch/detr](https://github.com/facebookresearch/detr)
 
-Detr custom dataset 제작: [https://blog.roboflow.com/train-detr-on-custom-dataset/](https://blog.roboflow.com/train-detr-on-custom-dataset/)
+Custom dataset 제작: [https://blog.roboflow.com/train-detr-on-custom-dataset/](https://blog.roboflow.com/train-detr-on-custom-dataset/)
+
+Yolo inference: [https://docs.ultralytics.com/modes/predict/](https://docs.ultralytics.com/modes/predict/)
 
 ### API for GPS
 
