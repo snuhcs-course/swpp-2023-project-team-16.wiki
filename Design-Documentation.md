@@ -113,7 +113,7 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 
 ![Untitled](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/90681024/68792c77-e47c-4b7d-8307-a55002bf6e8f)
 
-1. ClassDiagram for Views(controllers)
+2. ClassDiagram for Views(controllers)
 
 ![Untitled 1](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/90681024/e87e03fb-76f9-4ea9-ba88-a02f8c73273c)
 
