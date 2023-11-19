@@ -187,5 +187,5 @@ The “샤틀버스” app improves the quality of SNU shuttle bus users, by pro
 - Handling Out of Scope Problem: 교내 순환 셔틀이 루트를 벗어났을 때 앱에 표기되지 않도록 한다.
 
 # 6. User Interface Requirements
+<img width="1312" alt="Shattle_UI_Wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/90681024/54564461-e99c-4593-96ee-85861ae37178">
 
-![](![Shattle_UI_Wireframe.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/a04794d3-b668-461a-8053-e0070a72b685/bed6bb6c-f21b-440c-bfc6-8baaa59db5cf/Shattle_UI_Wireframe.png))
