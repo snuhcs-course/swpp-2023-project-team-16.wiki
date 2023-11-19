@@ -153,38 +153,38 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 
 ## 3. Implementation Details
 
-### API List
+### 3.1 API List
 
 ![Untitled 3](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/90681024/481e36ff-be60-4c68-ba65-c64100d14d3c)
 
 
-### Functions for ML
+### 3.2 Functions for ML
 
-Detr, Yolov8 중 inference time이 짧은 yolov8을 사용(훈련 후 confidence score에는 큰 차이 없음) 
+- Detr, Yolov8 중 inference time이 짧은 yolov8을 사용(훈련 후 confidence score에는 큰 차이 없음) 
 
-Yolov8(pytorch) 모델로 object detection task 수행 (외부 ML 서버 사용하여 inference 수행)
+- Yolov8(pytorch) 모델로 object detection task 수행 (외부 ML 서버 사용하여 inference 수행)
 
-전체 queue를 하나로 인식하는 annotation을 가진 데이터 셋 구축 후, 이에 대응하는 사람 수와 labeling하여 training을 진행
+- 전체 queue를 하나로 인식하는 annotation을 가진 데이터 셋 구축 후, 이에 대응하는 사람 수와 labeling하여 training을 진행
 
-줄이 꺾어진 것은 ‘queue2’로 labeling하여 따로 detection 후 사람 수를 다르게 fitting
+- 줄이 꺾어진 것은 ‘queue2’로 labeling하여 따로 detection 후 사람 수를 다르게 fitting
 
-### ML Reference
+### 3.3 ML Reference
 
-파이토치 + 장고 깃헙: [https://github.com/stefanbschneider/pytorch-django](https://github.com/stefanbschneider/pytorch-django)
+- 파이토치 + 장고 깃헙: [https://github.com/stefanbschneider/pytorch-django](https://github.com/stefanbschneider/pytorch-django)
 
-Yolov8 깃헙: [https://github.com/ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)
+- Yolov8 깃헙: [https://github.com/ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)
 
-파이토치 사용법: [https://stefanbschneider.github.io/blog/pytorch-django](https://stefanbschneider.github.io/blog/pytorch-django)
+- 파이토치 사용법: [https://stefanbschneider.github.io/blog/pytorch-django](https://stefanbschneider.github.io/blog/pytorch-django)
 
-Detr 깃헙: [https://github.com/facebookresearch/detr](https://github.com/facebookresearch/detr)
+- Detr 깃헙: [https://github.com/facebookresearch/detr](https://github.com/facebookresearch/detr)
 
-Custom dataset 제작: [https://blog.roboflow.com/train-detr-on-custom-dataset/](https://blog.roboflow.com/train-detr-on-custom-dataset/)
+- Custom dataset 제작: [https://blog.roboflow.com/train-detr-on-custom-dataset/](https://blog.roboflow.com/train-detr-on-custom-dataset/)
 
-Yolo inference: [https://docs.ultralytics.com/modes/predict/](https://docs.ultralytics.com/modes/predict/)
+- Yolo inference: [https://docs.ultralytics.com/modes/predict/](https://docs.ultralytics.com/modes/predict/)
 
-### API for GPS
+### 3.4 API for GPS
 
-Google Maps API를 사용해 순환셔틀 기사님의 GPS 정보를 가져옴.
+- Google Maps API를 사용해 순환셔틀 기사님의 GPS 정보를 가져옴.
 
 # Testing Plan
 
