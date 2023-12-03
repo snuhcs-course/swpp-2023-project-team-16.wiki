@@ -2,7 +2,7 @@
 
 Rev. 2023/12/03 23:00 ver 1.4 (By Jaewon Kim)
 
-- Remove Customer contents related with Congestion Data
+- Remove Customer content related with Congestion Data
 
 Rev. 2023/11/19 23:00 ver 1.3 (By Sunwoo Hong)
 
