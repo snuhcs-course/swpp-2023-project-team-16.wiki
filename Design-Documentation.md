@@ -1,4 +1,10 @@
-# Design Documents v4
+# Design Documents v5
+
+Rev. 2023/12/03 23:00 ver 1.4 (By Jaewon Kim)
+
+- Update Backend Class Diagram, Models
+- Revise GPS API
+- ‘Add Number of People Function into Implementation Details
 
 Rev. 2023/11/19 23:00 ver 1.3 (By Sunwoo Hong)
 
@@ -29,7 +35,7 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 
 ## 1. System Architecture
 
-![system architecture2](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/90681024/c947ba8b-d87a-4c8d-ab43-0e649f3d4f7c)
+![system_architecture2](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/19164084/15213eab-3863-48c0-aa36-b46fa6081bcc)
 
 ## 2. Class Diagrams and Data Models
 
@@ -39,7 +45,7 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 
 1. Frontend Class Diagrams
     
-    ![ClassDiagram drawio](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/90681024/df710448-2d8c-4872-aa06-94f41e60669b)
+![ClassDiagram drawio](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/19164084/c3639317-9d09-4c40-b24e-1f0dbbe50d72)
     
 2. Frontend Components & Algorithm
     - **MainActivity**
@@ -111,17 +117,15 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 
 1. ClassDiagram for Models
 
-![Untitled](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/90681024/68792c77-e47c-4b7d-8307-a55002bf6e8f)
+![Untitled](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/19164084/3b7c370c-b00b-4714-88cb-3de91601d778)
 
-2. ClassDiagram for Views(controllers)
+1. ClassDiagram for Views(controllers)
 
-![Untitled 1](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/90681024/e87e03fb-76f9-4ea9-ba88-a02f8c73273c)
-
+![Untitled 1](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/19164084/b9e54f6b-2e48-4a3b-a8ce-7f31bb76b56f)
 
 ## 2.2. Data Models(Back)
 
-![Untitled 2](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/90681024/55802a8f-b2bd-47cd-b609-fdbd6eba88a1)
-
+![Untitled 2](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/19164084/ecfed8a3-d40e-42b3-a610-0975404b68fa)
 
 ## 2.3. View (Front)
 
@@ -155,36 +159,38 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 
 ### 3.1 API List
 
-![Untitled 3](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/90681024/481e36ff-be60-4c68-ba65-c64100d14d3c)
-
+![Untitled 3](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/19164084/9e474578-1c93-4f4d-8123-14a67c5dc5d0)
 
 ### 3.2 Functions for ML
 
-- Detr, Yolov8 중 inference time이 짧은 yolov8을 사용(훈련 후 confidence score에는 큰 차이 없음) 
-
+- Detr, Yolov8 중 inference time이 짧은 yolov8을 사용(훈련 후 confidence score에는 큰 차이 없음)
 - Yolov8(pytorch) 모델로 object detection task 수행 (외부 ML 서버 사용하여 inference 수행)
-
 - 전체 queue를 하나로 인식하는 annotation을 가진 데이터 셋 구축 후, 이에 대응하는 사람 수와 labeling하여 training을 진행
-
 - 줄이 꺾어진 것은 ‘queue2’로 labeling하여 따로 detection 후 사람 수를 다르게 fitting
 
 ### 3.3 ML Reference
 
 - 파이토치 + 장고 깃헙: [https://github.com/stefanbschneider/pytorch-django](https://github.com/stefanbschneider/pytorch-django)
-
 - Yolov8 깃헙: [https://github.com/ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)
-
 - 파이토치 사용법: [https://stefanbschneider.github.io/blog/pytorch-django](https://stefanbschneider.github.io/blog/pytorch-django)
-
 - Detr 깃헙: [https://github.com/facebookresearch/detr](https://github.com/facebookresearch/detr)
-
 - Custom dataset 제작: [https://blog.roboflow.com/train-detr-on-custom-dataset/](https://blog.roboflow.com/train-detr-on-custom-dataset/)
-
 - Yolo inference: [https://docs.ultralytics.com/modes/predict/](https://docs.ultralytics.com/modes/predict/)
 
 ### 3.4 API for GPS
 
-- Google Maps API를 사용해 순환셔틀 기사님의 GPS 정보를 가져옴.
+- Google Play Location API를 사용해 순환셔틀 기사님의 GPS 정보를 가져옴.
+
+### 3.5 Number of People Function
+
+- Queue의 Bounding Box의 대각선 길이에 대한 대기 인원 수를 Curve Fitting
+    
+![fitting](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/19164084/46a1a1e5-5d4a-4d0a-86cd-eea785465a5d)
+
+- Fitting Function
+    - y = a*x^2 + b*x + c (a=0.0001, b=0.0856, c=-12.808010
+    - R^2 = 0.9378
+- 대기 인원 수를 보수적으로 잡기 위해 함숫값에 1.1배를 잡음
 
 # Testing Plan
 
