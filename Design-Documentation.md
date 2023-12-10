@@ -1,4 +1,14 @@
-# Design Documents v5
+# Design Documents final
+
+Rev. 2023/12/10 ver 1.5
+
+- Update System Architecture (by Sunwoo Hong)
+- Update Frontend Class Diagram, Components & Algorithm, View (by Hyunjae Roh)
+- Update Frontend Testing Plan (by Hyunjae Roh)
+- Update Backend Testing Plan (by Siyeon Kim)
+- Update API List (by Siyeon Kim)
+- Update Functions for ML (by Sunwoo Hong)
+- Update ML Accuracy (by Sunwoo Hong)
 
 Rev. 2023/12/03 23:00 ver 1.4 (By Jaewon Kim)
 
@@ -34,8 +44,7 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 # System Design
 
 ## 1. System Architecture
-
-![system_architecture2](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/19164084/15213eab-3863-48c0-aa36-b46fa6081bcc)
+  ![Untitled](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/5cac3fd5-9896-420f-acf5-7da994240d5a)
 
 ## 2. Class Diagrams and Data Models
 
@@ -44,180 +53,200 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 ### 2.1.1 Frontend
 
 1. Frontend Class Diagrams
-    
-![ClassDiagram drawio](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/19164084/c3639317-9d09-4c40-b24e-1f0dbbe50d72)
+  ![ClassDiagram drawio](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/9dd431dc-10af-41e4-9ef9-2d60a5028661)
+
     
 2. Frontend Components & Algorithm
     - **MainActivity**
-        - setupWithNavController(): Station, Circular, Lostnfound, Timetable  Fragment 를 각각 최상단 Fragment 로 설정하고 해당 뷰에 대한 네비게이션을 설정 (startDestination = Station, defaultNavHost = false)
-        - showInfo(): InfoFragment 를 Dialog 형태로 엶
-    - **DropoffFragment**
-        - **DataSource**
-            - sharedPreference 에 currentLine, currentLine_prev 저장. currentLine_prev 는 currentLine 의 값이 유효하지 않을 때 화면에 표시하기 위한 리소스
-        - **Repository**
-            - refreshCurrentLine(): 서버 call GET ‘/dropoff/waiting-time’ 을 수행하고 DataSource 에 저장. call 이 유효하지 않은 경우 ERROR-VALUE 를 저장. call 이 끝나면 callback.onComplete() 나 callback.onFailure() 를 호출하여 ViewModel 에 알림.
-        - **UseCase**
-            - refreshData(): Repository 의 refreshCurrentLine() 호출
-            - getCurrentLine(): DataSource 의 currentLine 반환
-            - getCurrentLine_prev(): DataSource 의 currentLine_prev 반환
-            - isValidResponse(): DataSource 의 currentLine 이 유효한 값인지 확인 (서버 호출이 실패해서 Error-Value -3/-4/-5 가 저장되어있는지 확인 )
-            - isNoShuttle(): DataSource 의 currentLine 이 유효한 값인지 확인 (셔틀이 운행 종료되어서 Error-Value  -1 이 저장되어있는지 확인)
-        - **ViewModel**
-            - getUIState(): uiState 반환
-            - getNetworkRequestStatus()*:* networkRequestStatus 반환
-            - getToastMessage(): toastMessage 반환
-            - notifyRefresh(): UseCase 의 refreshData() 호출
-            - getData(): DataSource 의 CurrentLine 데이터가 유효한 값인지 확인. 유효하다면 데이터를 UIState 에 저장. 유효하지 않다면 이전 데이터 (CurrentLine_prev, 화면에 표시할 수 있는 데이터) 를 저장하고 유효하지 않은 이유에 대해 showToastMessage() 호출
-            - showToastMessage(): toastMessage 의 value 설정
-        - **UI**
-            - updateUI(): changeTextView(), changeVisualView, changeUpdatedTime() 호출
-            - changeTextView(): UIState 에 저장되어 있는 값들로 화면 text 변경 (숫자 bold)
-            - changeVisualView():
-                - ConstraintLayout 위에 imgv_man 의 bias 설정. numPeople 을 기반으로 화면의 사람 이미지가 좌우로 이동
-                - 해당 사람 이미지 animation 설정. (깜박거리게)
-                - 남은 버스 대수만큼 해당 버스 이미지 색상 변경
-            - changeUpdatedTime(): 새로고침 버튼 하단의 업데이트 시간 변경
-        - **Handler, refreshRunnable**: 일정 시간 마다 자동으로 데이터를 업데이트하기 위한 component. 30초마다 ViewModel 의 notifyRefresh() 호출
-        - **bt_refresh.setOnClickListener()**: 새로고침 버튼이 눌러질 때 데이터를 업데이트. ViewModel 의 notifyRefresh() 호출
-    
-    - **CircularFragment**
-        - **DataSource**
-            - sharedPreference 에 runningBuses, runningBuses_prev 저장. runningBuses_prev 는 runningBuses 의 값이 유효하지 않을 때 화면에 표시하기 위한 리소스
-        - **Repository**
-            - refreshRunningBuses(): 서버 call GET ‘/circular/location’ 을 수행하고 DataSource 에 저장. call 이 유효하지 않은 경우 numBusesRunning 에 ERROR-VALUE 를 저장. call 이 끝나면 callback.onComplete() 나 callback.onFailure() 를 호출하여 ViewModel 에 알림.
-        - **UseCase**
-            - refreshData(): Repository 의 refreshRunningBuses() 호출
-            - getRunningBuses(): DataSource 의 runningBuses 반환
-            - getRunningBuses_prev(): DataSource 의 runningBuses_prev 반환
-            - getErrorId(): DataSource 의 runningBuses 의 numBusesRunning 반환. (서버 호출이 실패했다면  Error-Value -3/-4/-5 가 반환됨)
-        - **ViewModel**
-            - getUIState(): uiState 반환
-            - getNetworkRequestStatus()*:* networkRequestStatus 반환
-            - getGpsTrackingStatus()*:* gpsTrackingStatus 반환
-            - getToastMessage(): toastMessage 반환
-            - getData(): DataSource 의 RunningBuses 데이터가 유효한 값인지 확인. 유효하다면 데이터를 UIState 에 저장. 만약 현재 운행중인 셔틀이 없어서 numBusesRunning 가 0 이라면 해당사항에 대해 showToastMessage() 호출. 데이터가 유효하지 않다면 이전 데이터 (runningBuses_prev, 화면에 표시할 수 있는 데이터) 를 저장하고 유효하지 않은 이유에 대해 showToastMessage() 호출.
-            - notifyRefresh(): UseCase 의 refreshData() 호출
-            - showToastMessage(): toastMessage 의 value 설정
-        - **UI**
-            - updateUI(): drawCurrentLocationsOfBus(), changeUpdatedDateTime() 호출
-            - drawCurrentLocationsOfBus(): 현재  UIState 값에 저장되어 있는 버스들의 위치를 GoogleMap 에 표시
-            - changeUpdatedTime(): 새로고침 버튼 하단의 업데이트 시간 변경
-            - drawUserLocation(): 사용자의 현재 위치를 GoogleMap 에 표시
-            - customizeGoogleMap(): GoogleMap 의 시작 화면 (위치, zoomLevel, 경계) 설정. 버스 경로와 버스 정류장 표시
-        - **Handler, refreshRunnable**: 일정 시간 마다 자동으로 데이터를 업데이트하기 위한 component. 30초마다 ViewModel 의 notifyRefresh() 호출
-        - **bt_refresh.setOnClickListener()**: 새로고침 버튼이 눌러질 때 데이터를 업데이트. ViewModel 의 notifyRefresh() 호출
-        - **bt_gps.setOnClickListener()**: toggleUserLocationTracking() 호출
-        - **toggleUserLocationTracking():** 현재 유저 위치를 추적중인 경우 stopLocationTracking() 호출, 아니면 startLocationTracking() 호출
-        - **startLocationTracking()**: locationRequest 를 시작하고 해당 locationResult 에 대해 UI 의 drawUserLocation() 호출.
+        - **`setupWithNavController()`**: Set Dropoff, Circular, Timetable Fragment as top fragments and set up their navigation (startDestination = Dropoff, defaultNavHost = false).
+        - **`showInfo()`**: Opens the InfoDialog
+    - **Dropoff**
+        - **DropoffDataSource**
+            - Saves `currentLine` and `currentLine_prev` in SharedPreference. `currentLine_prev` is a resource to display on the screen when the value of `currentLine` is not valid.
+        - **DropoffRepository**
+            - **`refreshCurrentLine()`**: Performs a server call `GET '/dropoff/waiting-time'` and saves it in DataSource. If the call is not valid, saves ERROR-VALUE. Calls `callback.onComplete()` or `callback.onFailure()` to notify the ViewModel when the call ends.
+        - **DropoffUseCase**
+            - **`refreshData()`**: Calls Repository’s `refreshCurrentLine()`.
+            - **`getCurrentLine()`**: Returns `currentLine` from DataSource.
+            - **`getCurrentLine_prev()`**: Returns `currentLine_prev` from DataSource.
+            - **`isValidResponse()`**: Checks if `currentLine` in DataSource is a valid value (checks if Error-Value -3/-4/-5 is saved due to server call failure).
+            - **`isNoShuttle()`**: Checks if `currentLine` in DataSource is a valid value (checks if Error-Value -1 is saved indicating shuttle service ended).
+        - **DropoffViewModel**
+            - **`getUIState()`**: Returns `uiState`.
+            - **`getNetworkRequestStatus()`***:* Returns `networkRequestStatus`.
+            - **`getToastMessage()`**: Returns `toastMessage`**.**
+            - **`notifyRefresh()`**: Calls UseCase’s `refreshData()`.
+            - **`getData()`**: Checks if CurrentLine data from DataSource is valid. If valid, saves data in UIState. If not, saves previous data (`CurrentLine_prev`, data that can be displayed on screen) and calls `showToastMessage()` to explain the reason for invalidity.
+            - **`showToastMessage()`**: Sets the value of `toastMessage`.
+        - **DropoffUI**
+            - **`updateUI()`**: Calls `changeTextView()`, `changeVisualView`, `changeUpdatedTime()`.
+            - **`changeTextView()`**: Changes screen text using values stored in UIState (use `SpannableStringBuilder`).
+            - **`changeVisualView()`**:
+                - Sets bias of person image on ConstraintLayout based on `numPeople`. Moves the image of people on the screen based on the number of people.
+                - Sets animation for the person image (blinking).
+                - Changes the color of the bus images based on the number of remaining buses.
+            - **`changeUpdatedTime()`**: Changes the update time below the refresh button. (the time button was clicked)
+        - **DropoffFragment**
+            - **`Handler, refreshRunnable`**: Component for auto-updating data at regular intervals. Calls ViewModel’s `notifyRefresh()` every 30 seconds.
+            - **`bt_refresh.setOnClickListener()`**: Updates data when refresh button is pressed. Calls ViewModel’s `notifyRefresh()`.
+    - **Circular**
+        - **CircularDataSource**
+            - Saves `runningBuses` and `runningBuses_prev` in sharedPreference. `runningBuses_prev` is a resource for display when `runningBuses` value is not valid.
+        - **CircularRepository**
+            - **`refreshRunningBuses()`**: Performs server call `GET '/circular/location'` and saves it in DataSource. If the call is not valid, saves ERROR-VALUE in `numBusesRunning`. Calls `callback.onComplete()` or `callback.onFailure()` to notify ViewModel when the call ends.
+        - **CircularUseCase**
+            - **`refreshData()`**: Calls Repository’s `refreshRunningBuses()`.
+            - **`getRunningBuses()`**: Returns `runningBuses` from DataSource.
+            - **`getRunningBuses_prev()`**: Returns `runningBuses_prev` from DataSource.
+            - **`getErrorId()`**: Returns `numBusesRunning` from `runningBuses` in DataSource. (Returns Error-Value -3/-4/-5 if server call fails)
+        - **CircularViewModel**
+            - **`getUIState()`**: Returns `uiState`.
+            - **`getNetworkRequestStatus()`***:* Returns `networkRequestStatus`.
+            - **`getGpsTrackingStatus()`***:* Returns `gpsTrackingStatus`.
+            - **`getToastMessage()`**: Returns `toastMessage`.
+            - **`getData()`**: Checks if RunningBuses data from DataSource is valid. If valid, saves data in UIState. If `numBusesRunning` is 0 indicating no shuttles running, calls `showToastMessage()`. If data is not valid, saves previous data (`runningBuses_prev`, displayable data) and calls `showToastMessage()` to explain the reason for invalidity.
+            - **`notifyRefresh()`**: Calls UseCase’s `refreshData()`.
+            - **`showToastMessage()`**: Sets the value of `toastMessage`
+        - **CircularUI**
+            - **`updateUI()`**: Calls `drawCurrentLocationsOfBus()`, `changeUpdatedDateTime()`.
+            - **`drawCurrentLocationsOfBus()`**: Displays the current locations of buses stored in UIState on GoogleMap.
+            - **`changeUpdatedTime()`**: Changes the update time below the refresh button.
+            - **`drawUserLocation()`**: Displays the user's current location on GoogleMap.
+            - **`customizeGoogleMap()`**: Sets GoogleMap’s initial screen (location, zoom level, bounds). Displays bus routes and bus stops.
+        - **CircularFragment**
+            - **`Handler, refreshRunnable`**: Component for auto-updating data at regular intervals. Calls ViewModel’s `notifyRefresh()` every 30 seconds.
+            - **`bt_refresh.setOnClickListener()`**: Updates data when refresh button is pressed. Calls ViewModel’s `notifyRefresh()`.
+            - **`bt_gps.setOnClickListener()`**: Calls `toggleUserLocationTracking()`.
+            - **`toggleUserLocationTracking()`:** Calls `stopLocationTracking()` if currently tracking user location, otherwise calls `startLocationTracking()`.
+            - **`startLocationTracking()`**: Starts locationRequest and calls UI’s `drawUserLocation()` for the locationResult.
     - **TimetableFragment**
-    - **InfoDialog**
-        - **closeButton**: Dialog 를 닫기 위한 버튼
+    - **InfoDialog.closeButton**: Button to close the Dialog.
+    - **Algorithm on main(Dropoff/Circular) Fragment:**
+        - If user clicks refresh button or 30 seconds was passed, call `ViewModel.notifyRefresh()`
+        - `ViewModel.notifyRefresh()` → `UseCase.refreshData()` → `Repository.refreshXXData()` (server call)→ `DataSource.storeXXData()`
+        - If all sequences are finished, the value of `ViewModel.networkRequestStatus` is changed to true.
+        - If `networkRequestStatus` is changed to true, call `ViewModel.getData()`. Change the value of `ViewModel.UIState`
+        - If `UIState` is changed, call `updateUI()` for each Fragment. Now the user can see view with updated data.
 
 ### 2.1.2 Backend
 
 1. ClassDiagram for Models
 
-![Untitled](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/19164084/3b7c370c-b00b-4714-88cb-3de91601d778)
+    ![Untitled 1](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/ba8b1b16-c2a8-4a4e-81b7-61cd67a14001)
 
-1. ClassDiagram for Views(controllers)
 
-![Untitled 1](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/19164084/b9e54f6b-2e48-4a3b-a8ce-7f31bb76b56f)
+2. ClassDiagram for Views(controllers)
+
+    ![Untitled 2](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/648dab70-8149-4b58-836b-0cda07909a08)
 
 ## 2.2. Data Models(Back)
 
-![Untitled 2](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/19164084/ecfed8a3-d40e-42b3-a610-0975404b68fa)
+    ![Untitled 3](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/59a855ee-2015-4758-879b-072b0b20e934)
 
-## 2.3. View (Front)
+## 2.3. View (Frontend)
 
 1. Navigation Bar
-    - 화면 하단에 고정되어 있다.
-    - 사용자들은 Navigation Bar의 버튼을 클릭해 화면의 콘텐츠를 바꾼다.
-    - Button “Dropoff Shuttle”
-        - 클릭하면 “서울대입구” 화면으로 전환된다.
+    - It is fixed at the bottom of the screen.
+    - Users change the content of the screen by clicking the buttons on the Navigation Bar.
+    - Button “Drop-off Shuttle”
+        - Clicking it switches to the “Seoul National University Entrance” page.
     - Button “Circular Shuttle”
-        - 클릭하면 “순환셔틀” 화면으로 전환된다.
-    - Button “Time Table”
-        - 클릭하면 “시간표” 화면으로 전환된다.
-2. 서울대입구
-    - 사용자가 앱을 실행하면 가장 먼저 보게 된다.
-    - 서울대입구행 셔틀버스의 줄의 혼잡도를 다음 세 가지 지표로 보여준다.
-        - 셔틀버스 탑승까지 걸리는 예상시간
-        - 셔틀버스 탑승까지 보내야 하는 버스의 수
-        - 대기열에 서 있는 사람의 대략적인 인원
-    - 또한, 화면에 대기열을 시각적으로 표현해서 사용자는 자신이 어디쯤에 줄을 서게 될 지 직관적으로 알 수 있다.
-    - 사용자가 새로고침 버튼을 클릭하거나, 일정 시간이 지날 때마다 대기열 데이터를 다시 받아오고 화면에 표시되는 정보를 새로고침한다.
-3. 순환셔틀
-    - 현재 셔틀버스의 위치를 지도 위에 보여준다. 지도에는 정류장과 노선도가 표시되어 있다.
-    - 사용자가 새로고침 버튼을 클릭하거나, 일정 시간이 지날 때마다 셔틀버스의 위치 정보를 다시 받아오고 화면에 표시되는 현재 셔틀버스의 위치를 업데이트한다.
-    - 사용자들은 지도 안에 적혀있는 정류장 간 소요시간을 보고 셔틀버스의 도착 시간을 예상할 수 있다.
-4. 시간표
-    - 학교에서 운영하는 셔틀 버스에 대한 시간표를 보여준다.
+        - Clicking it switches to the “Circular Shuttle” page.
+    - Button “Timetable”
+        - Clicking it switches to the “Timetable” page.
+2. Drop-off Shuttle page
+    - This is the first screen users see when they launch the app.
+    - It shows the congestion of the queue for the shuttle bus heading to SNU station using the following three indicators:
+        - Approximate number of people standing in the queue
+        - Estimated time to board the shuttle bus
+        - Number of buses to wait before boarding
+    - Additionally, the queue is visually represented on the screen, so users can intuitively know their approximate position in the line.
+    - When the user clicks the refresh button or after a certain period, the queue data is retrieved again, and the information displayed on the screen is refreshed.
+3. Circular Shuttle page
+    - Shows the current location of the shuttle bus on a map, which includes bus stops and routes.
+    - When the user clicks the refresh button or after a certain period, the shuttle bus location information is retrieved again, and the current location of the shuttle bus displayed on the screen is updated.
+4. Timetable page
+    - Displays the timetable for the shuttles operated by the university.
 5. Info (Dialog)
-    - 캠퍼스 관리과, 관악캠퍼스 분실물센터의 위치와 연락처를 보여준다.
+    - Shows the location and contact information of the Campus Management Office and the Gwanak Campus Lost and Found Center.
 
 ## 3. Implementation Details
 
 ### 3.1 API List
 
-![Untitled 3](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/19164084/9e474578-1c93-4f4d-8123-14a67c5dc5d0)
+    <img width="1319" alt="Untitled 4" src="https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/0e34945a-f2a5-415e-b758-fe1f866b31a3">
 
 ### 3.2 Functions for ML
 
-- Detr, Yolov8 중 inference time이 짧은 yolov8을 사용(훈련 후 confidence score에는 큰 차이 없음)
-- Yolov8(pytorch) 모델로 object detection task 수행 (외부 ML 서버 사용하여 inference 수행)
-- 전체 queue를 하나로 인식하는 annotation을 가진 데이터 셋 구축 후, 이에 대응하는 사람 수와 labeling하여 training을 진행
-- 줄이 꺾어진 것은 ‘queue2’로 labeling하여 따로 detection 후 사람 수를 다르게 fitting
+- Utilized YOLOv8 for object detection due to its shorter inference time compared to DETR, even though there was not a significant difference in confidence scores after training.
+- Performed an object detection task using the YOLOv8 (PyTorch) model, with inference conducted through an external machine learning server.
+- Established a dataset with annotations recognizing the entire queue as a single entity, then labeled the corresponding number of people for training.
+- Built a dataset with 4320 images using data augmentation.
+- Identified instances where the queue was bent and labeled them as 'queue2,' conducting separate detection and adjusting the number of people accordingly.
 
 ### 3.3 ML Reference
 
-- 파이토치 + 장고 깃헙: [https://github.com/stefanbschneider/pytorch-django](https://github.com/stefanbschneider/pytorch-django)
-- Yolov8 깃헙: [https://github.com/ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)
-- 파이토치 사용법: [https://stefanbschneider.github.io/blog/pytorch-django](https://stefanbschneider.github.io/blog/pytorch-django)
-- Detr 깃헙: [https://github.com/facebookresearch/detr](https://github.com/facebookresearch/detr)
-- Custom dataset 제작: [https://blog.roboflow.com/train-detr-on-custom-dataset/](https://blog.roboflow.com/train-detr-on-custom-dataset/)
+- Pytorch-Django Github: [https://github.com/stefanbschneider/pytorch-django](https://github.com/stefanbschneider/pytorch-django)
+- Yolov8 Github: [https://github.com/ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)
+- How to use Pytorch: [https://stefanbschneider.github.io/blog/pytorch-django](https://stefanbschneider.github.io/blog/pytorch-django)
+- Detr Github: [https://github.com/facebookresearch/detr](https://github.com/facebookresearch/detr)
+- How to train custom dataset: [https://blog.roboflow.com/train-detr-on-custom-dataset/](https://blog.roboflow.com/train-detr-on-custom-dataset/)
 - Yolo inference: [https://docs.ultralytics.com/modes/predict/](https://docs.ultralytics.com/modes/predict/)
 
 ### 3.4 API for GPS
 
-- Google Play Location API를 사용해 순환셔틀 기사님의 GPS 정보를 가져옴.
+- Using the  Location API to obtain the GPS information of the Circular Shuttle driver.
 
 ### 3.5 Number of People Function
 
-- Queue의 Bounding Box의 대각선 길이에 대한 대기 인원 수를 Curve Fitting
+- Curve fitting the number of people waiting based on the diagonal length of the Queue's Bounding Box.
     
-![fitting](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/19164084/46a1a1e5-5d4a-4d0a-86cd-eea785465a5d)
-
+ 
+  ![fitting](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/66c9b5db-68b6-453a-8a08-4fbecb31595d)
+    
 - Fitting Function
     - y = a*x^2 + b*x + c (a=0.0001, b=0.0856, c=-12.808010
     - R^2 = 0.9378
-- 대기 인원 수를 보수적으로 잡기 위해 함숫값에 1.1배를 잡음
+- To conservatively estimate the number of people waiting, a factor of 1.1 times is applied to the function value.
 
 # Testing Plan
 
 ## 1. Unit Test
 
-- Frontend: junit, mockito 이용
-    - DataSource: get, sotre 함수 테스트
-    - DataRepository: refreshData 함수 테스트, response 에 따라 DataSource 에 저장되는 값 테스트
-    - UseCase: refresh, get 함수 테스트, 데이터가 에러값인지 확인하는 함수 테스트
-    - ViewModel: LiveData 인 UIState 테스트
-- Backend: Django: django.test 의 TestCase, Client 이용 → coverage로 test/report
-    - `RetrieveWaitingTimeTest`, `RetrieveCircularBusesLocationTest`, `RetrieveCircularBusTest`, `UpdateCircularBusLocationTest`
-    - `coverage run [manage.py](http://manage.py/) test` 로 test 실행
-    - `coverage report` 를 통해 coverage 확인
+- Frontend: use MockitoJUnit
+    - DataSource: test get/sotre method
+    - DataRepository: test refreshData method, test the values stored in the DataSource based on the response.
+    - UseCase: test refresh/get method, test the function that checks if data is an error value.
+    - ViewModel: test LiveData in UIState.
+    - Utils: test SpannableStringBuilder in DropoffUtils, test bearingBetweenLocations()  in CircularUtils
+    
+    
+    ![Untitled 5](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/2516cd11-818c-4e19-81e6-cd884a407d69)
 
-## 2. UI Test
+    
+- Backend: use TestCase and Client in django.test → test and report by coverage
+    - TestCases: `RetrieveWaitingTimeTest`, `UpdateWaitingPeopleTest`, `RetrieveCircularBusesLocationTest`, `RetrieveCircularBusTest`, `UpdateCircularBusLocationTest`, `UpdateCircularBusIsRunningTest`
+    - test with `coverage run [manage.py](http://manage.py/) test`
+    - check the coverage with `coverage report` → Total 91%
+    
+    
+    <img width="712" alt="Untitled 6" src="https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/997137e3-1edc-441a-a686-f162311564cd">
 
-- espresso 이용
+    
+## 2. Integration Test
+
+- Use AndroidJUnit and Espresso
 - MainActivity
-    - 바텀네비게이션 테스트 (화면전환)
-    - 팝업 로직 테스트
-- Dropoff, Circular
-    - Fragment, UI 테스트
-        - 처음 화면전환 후 데이터 초기화
-        - 데이터 업데이트
-        - toast 메세지
+    - Test the bottom navigation (screen transitions)
+    - Test the pop-up logic (check if it opens/closes properly, and whether navigation is disabled when open)
+    - Test on the Dropoff/Circular View if the data is correctly fetched after clicking the refresh button and if the UI updates properly
 
 ## 3. Acceptance Test
 
-- 모든 Use Case(성공, 예외) 및 User Story 테스트
+- Test every Use Cases(success, exceptions) and User Stories
+
+## 4. ML Accuracy
+
+- The model detects 97% of the queue with a confidence score of 0.7 or higher.
+- The model effectively detects the number of people within a 7% margin of error.
+- Used CCTV data from  23/10/19, 23/10/23, 23/10/24, and 23/10/26 as the training dataset, and 23/10/25 and 23/11/06 were designated as the test dataset.
