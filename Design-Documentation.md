@@ -141,7 +141,9 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 
 ## 2.2. Data Models(Back)
 
-    ![Untitled 3](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/59a855ee-2015-4758-879b-072b0b20e934)
+    
+    ![Untitled 3](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/9e04c736-23e6-4e06-93e1-879a306b0af2)
+
 
 ## 2.3. View (Frontend)
 
@@ -174,7 +176,8 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 
 ### 3.1 API List
 
-    <img width="1319" alt="Untitled 4" src="https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/0e34945a-f2a5-415e-b758-fe1f866b31a3">
+    <img width="1319" alt="Untitled 4" src="https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/a39957d7-d049-4105-b1fc-ee7825d4c39f">
+
 
 ### 3.2 Functions for ML
 
