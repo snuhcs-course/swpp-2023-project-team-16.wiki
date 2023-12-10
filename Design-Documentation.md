@@ -142,7 +142,7 @@ Rev. 2023/10/22 18:30 ver 1.1 (By Siyeon Kim)
 ## 2.2. Data Models(Back)
 
     
-    ![Untitled 3](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/684a9cc7-45ee-4847-83da-104d67862dd7)
+    ![Untitled 3](https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/76062959/8e6746ed-8c05-4b32-88de-0fa1e498bf44)
 
 
 ## 2.3. View (Frontend)
