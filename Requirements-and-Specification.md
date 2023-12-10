@@ -1,8 +1,13 @@
-# Requirements & Specifications v5
+# Requirements & Specifications final
 
-Rev. 2023/12/03 23:00 ver 1.4 (By Jaewon Kim)
+Rev. 2023/12/10 ver 1.5 (By Hyunjae Roh)
 
-- Remove Customer content related with Congestion Data
+- update Use Cases
+- update UI Requirements
+
+Rev. 2023/12/03 ver 1.4 (By Jaewon Kim)
+
+- Remove Customer content related with Congestion analysis
 
 Rev. 2023/11/19 23:00 ver 1.3 (By Sunwoo Hong)
 
@@ -25,117 +30,116 @@ The “샤틀버스” app improves the quality of SNU shuttle bus users, by pro
 
 # 2. Customer
 
-- General Audience: 서울대학교 셔틀버스 이용자
+- General Audience: SNU shuttle bus user
 - Specific Customer:
-    - 셔틀에서 분실물을 잃어버린 학생
-    - 셔틀의 시간표를 알려는 학생
-    - 설입 셔틀 대기열의 혼잡도를 시간별로 알려는 학생
-    - 셔틀 관련 문의사항이 있는 학생
-    - 분실물 관련 문의사항이 있는 학생
+    - Student who lost an item on the shuttle
+    - Student seeking the shuttle timetable
+    - Student with inquiries about the shuttle service
+    - Student with inquiries regarding lost and found items
 
 # 3. Competitive Landscape
 
-|  | 지도 어플 | 서울대 어플 | Ours |
+|  | Map App | SNU App | Ours |
 | --- | --- | --- | --- |
-| 버스 대기열 | X | X | O |
-| 예상 대기시간 | O | X | O |
-| 셔틀 시간표 | △ | O | O |
+| Queue of Shuttle Bus | X | X | O |
+| Estimated Waiting Time | O | X | O |
+| Timetable of Shuttle Bus | △ | O | O |
 
 # 4. Functional Requirements
 
 ## 4.1 Use Cases
 
-### 4.1.1 SNU Station Shuttle
+### 4.1.1 ****Drop-off**** Shuttle
 
-- **Goal 1: 설입 셔틀 실시간 대기열 현황 확인**
+- **Goal 1: Check Real-time Queue Status of Drop-off Shuttle**
     
     
-    | Goal | 설입 셔틀 실시간 대기열 현황 확인 |
+    | Goal | Check Real-time Queue Status of SNU Entrance Shuttle |
     | --- | --- |
-    | Primary Actor | 설입 셔틀 이용자 |
-    | Precondition | 모든 팝업이 닫혀 있는 상태 |
-    | Success End | 설입 셔틀 페이지로 전환, 다음 데이터가 표시됨: 설입 셔틀 대기열 인원, 예상 대기시간, 지나쳐야 하는 버스 대수 |
-    | Trigger | 네비게이션 바의 설입 셔틀 버튼 클릭 |
-    | Success Scenario | 1. 사용자가 설입 셔틀 버튼을 클릭한다. |
-    |  | 2. 화면이 설입 셔틀 페이지로 전환된다. |
-    |  | 3. 시스템이 서버로부터 대기열 관련 데이터를 로드한다. |
-    |  | 4. 화면에 로드한 데이터를 표시하고 하단 텍스트를 최신 업데이트 시각으로 전환한다. |
-    | Exceptions | 3a. 사용자의 인터넷 문제, 또는 서버 문제로 데이터가 정상적으로 로드되지 않는다. → 4에서 데이터를 최신화하지 않고 화면 하단에 해당사항 Toast 로 표시 |
-    |  | 3b. 설입 셔틀 운행 시간이 아니다. → 4 에서 데이터를 최신화하지 않고 화면 하단에 해당사항 Toast 로 표시 |
-- **Goal 2: 설입 셔틀 대기열 데이터 업데이트**
+    | Primary Actor | Drop-off Shuttle User |
+    | Precondition | All pop-ups are closed |
+    | Success End | Switch to drop-off shuttle page, displaying the following data: number of people in queue, estimated waiting time, number of buses to pass |
+    | Trigger | Clicking the Drop-off Shuttle button on the navigation bar |
+    | Success Scenario | 1. User clicks the Drop-off Shuttle button. |
+    |  | 2. Screen transitions to the Drop-off Shuttle page. |
+    |  | 3. System loads queue-related data from the server. |
+    |  | 4. Displays loaded data on screen and updates the text at the bottom of the screen to the latest update time. Show “Update Completed” in a toast notification. |
+    | Exceptions | 3a. User's internet problem or server issue prevents data from loading properly. → In step 4, do not update the data but display a toast notification about that. |
+    |  | 3b. It is not the operating time of the Drop-off Shuttle. → In step 4, do not update the data but display a toast notification about that. |
+- **Goal 2: Update Drop-off Shuttle Queue Data**
     
     
-    | Goal | 설입 셔틀 대기열 데이터를 수동으로 업데이트 |
+    | Goal | Update Drop-off Shuttle queue data |
     | --- | --- |
-    | Primary Actor | 설입 셔틀 이용자 |
-    | Precondition | 설입 셔틀 페이지 화면 |
-    | Success End | 설입 셔틀 대기열 관련 데이터가 성공적으로 업데이트됨 |
-    | Trigger | 새로고침 버튼 클릭 / 해당 화면에서 일정 시간 (30초) 경과 |
-    | Success Scenario | 1. 사용자가 업데이트 버튼을 누른다. / 해당 화면에서 일정 시간이 경과된다. |
-    |  | 2. 시스템이 서버로부터 대기열 관련 데이터를 로드한다. |
-    |  | 3. 화면에 로드한 데이터를 표시하고 하단 텍스트를 최신 업데이트 시각으로 전환한다. |
-    | Exceptions | 2a. 사용자의 인터넷 문제, 또는 서버 문제로 데이터가 정상적으로 로드되지 않는다. → 3 에서 데이터를 최신화하지 않고 화면 하단에 해당사항 Toast 로 표시 |
-    |  | 2b. 설입 셔틀 운행 시간이 아니다. → 3 에서 데이터를 최신화하지 않고 화면 하단에 해당사항 Toast 로 표시 |
+    | Primary Actor | Drop-off Shuttle User |
+    | Precondition | on Drop-off Shuttle Page |
+    | Success End | Drop-off Shuttle queue data successfully updated |
+    | Trigger | Clicking the refresh button / Passing a certain time (30 seconds) on the page |
+    | Success Scenario | 1. User presses the update button / A certain time passes on the page. |
+    |  | 2. System loads queue-related data from the server. |
+    |  | 3. Displays loaded data on the screen and updates the bottom text to the latest update time. Show “Update Completed” in a toast notification. |
+    | Exceptions | 2a. User's internet or server issue prevents proper data loading. → In step 3, do not update data but display a toast notification about that. |
+    |  | 2b. It is not the operating time of the Drop-off Shuttle. → In step 4, do not update the data but display a toast notification about that. |
 
 ### 4.1.2 Circular Shuttle
 
-- **Goal 1: 순환셔틀의 실시간 위치 확인**
+- **Goal 1: Check Real-time Location of Circular Shuttle**
     
     
-    | Goal | 순환셔틀의 실시간 위치 확인 |
+    | Goal | Check real-time location of Circular Shuttle |
     | --- | --- |
-    | Primary Actor | 순환셔틀 이용자 |
-    | Precondition | 모든 팝업이 닫혀 있는 상태 |
-    | Success End | 순환셔틀 페이지로 전환, 화면에 순환셔틀의 현재 위치가 노선도 위에 표시됨 |
-    | Trigger | 네비게이션 바의 순환셔틀 버튼 클릭 |
-    | Success Scenario | 1. 사용자가 순환셔틀 버튼을 클릭한다. |
-    |  | 2. 화면이 순환셔틀 페이지로 전환된다. |
-    |  | 3. 시스템이 서버로부터 순환셔틀의 현재 위치 데이터를 로드한다. |
-    |  | 4. 화면 노선도 위에 로드한 데이터를 표시하고 화면 하단 텍스트를 최신 업데이트 시각으로 전환한다. |
-    | Exceptions | 3a. 사용자의 인터넷 문제, 또는 서버 문제로 데이터가 정상적으로 로드되지 않는다. → 4 에서 데이터를 최신화하지 않고 화면 하단에 해당사항 Toast 로 표시 |
-    |  | 4a. 운행중인 셔틀이 존재하지 않는다 → 화면 하단에 해당사항 Toast 로 표시 |
-- **Goal 2: 순환셔틀의 위치 데이터 업데이트**
+    | Primary Actor | Circular Shuttle User |
+    | Precondition | All pop-ups are closed |
+    | Success End | Switch to Circular Shuttle page, displaying current location on the route map |
+    | Trigger | Clicking the Circular Shuttle button on the navigation bar |
+    | Success Scenario | 1. User clicks the Circular Shuttle button. |
+    |  | 2. Screen transitions to the Circular Shuttle page. |
+    |  | 3. System loads current location data of the Circular Shuttle from the server. |
+    |  | 4. Displays loaded data on the route map and updates the bottom text to the latest update time. Show “Update Completed” in a toast notification. |
+    | Exceptions | 3a. User's internet or server issue prevents proper data loading. → In step 4, do not update data but display a toast notification about that. |
+    |  | 4a. No shuttle is in operation. → Display a toast notification about that |
+- **Goal 2: Update Circular Shuttle Location Data**
     
     
-    | Goal | 순환셔틀의 위치 데이터를 수동으로 업데이트 |
+    | Goal | Update Circular Shuttle Location Data |
     | --- | --- |
-    | Primary Actor | 순환셔틀 이용자 |
-    | Precondition | 순환셔틀 페이지 화면 |
-    | Success End | 순환셔틀 위치 데이터가 성공적으로 업데이트 됨 |
-    | Trigger | 새로고침 버튼 클릭 / 해당 화면에서 일정 시간 (30초) 경과 |
-    | Success Scenario | 1. 사용자가 새로고침 버튼을 누른다. / 해당 화면에서 일정 시간이 경과된다. |
-    |  | 2. 시스템이 서버로부터 위치 데이터를 로드한다. |
-    |  | 3. 화면 노선도 위에 로드한 데이터를 표시하고 화면 하단 텍스트를 최신 업데이트 시각으로 전환한다. |
-    | Exceptions | 2a. 사용자의 인터넷 문제, 또는 서버 문제로 데이터가 정상적으로 로드되지 않는다. → 3 에서 데이터를 최신화하지 않고 화면 하단에 해당사항 Toast 로 표시 |
-    |  | 3a. 운행중인 셔틀이 존재하지 않는다 → 화면 하단에 해당사항 Toast 로 표시 |
+    | Primary Actor | Circular Shuttle User |
+    | Precondition | on Circular Shuttle page |
+    | Success End | Circular Shuttle location data successfully updated |
+    | Trigger | Clicking the refresh button / Passing a certain time (30 seconds) on the page |
+    | Success Scenario | 1. User presses the refresh button / A certain time passes on the page. |
+    |  | 2. System loads location data from the server. |
+    |  | 3. Displays loaded data on the route map and updates the bottom text to the latest update time.  Show “Update Completed” in a toast notification. |
+    | Exceptions | 2a. User's internet or server issue prevents proper data loading. → In step 3, do not update data but display a toast notification about that. |
+    |  | 3a. No shuttle is in operation. → Display a toast notification about that |
 
 ### 4.1.3 Timetable
 
-- **Goal 1: 셔틀 시간표 확인**
+- **Goal 1: Check Shuttle Timetable**
     
     
-    | Goal | 셔틀 시간표 확인 |
+    | Goal | Check shuttle timetable |
     | --- | --- |
-    | Primary Actor | 서울대 셔틀 이용자 |
-    | Precondition | 모든 팝업이 닫혀 있는 상태 |
-    | Success End | 시간표 페이지로 전환, 셔틀 시간표 표시 |
-    | Trigger | 네비게이션 바의 시간표 버튼 클릭 |
-    | Success Scenario | 1. 사용자가 시간표 버튼을 클릭한다. |
-    |  | 2. 화면이 시간표 페이지로 전환된다. |
+    | Primary Actor | SNU Shuttle User |
+    | Precondition | All pop-ups are closed |
+    | Success End | Switch to Timetable page, displaying the shuttle timetable |
+    | Trigger | Clicking the Timetable button on the navigation bar |
+    | Success Scenario | 1. User clicks the Timetable button. |
+    |  | 2. Screen transitions to the Timetable page. |
 
 ### 4.1.4 Info
 
-- **Goal 1: 셔틀 또는 분실물 관련 문의**
+- **Goal 1: Inquiries about Shuttle or Lost and Found**
     
     
-    | Goal | 셔틀 또는 분실물 관련 문의 |
+    | Goal | Inquiries about Shuttle or Lost and Found |
     | --- | --- |
-    | Primary Actor | 셔틀버스나 분실물과 관련 문의사항이 있는 학생 |
-    | Precondition | 모든 팝업이 닫혀 있는 상태 |
-    | Success End | 관련 시설 정보가 화면에 표시되어 있는 Info 팝업이 열림 |
-    | Trigger | 각 페이지 우측 상단의 Info 버튼 클릭 |
-    | Success Scenario | 1. 사용자가 Info 버튼을 클릭한다. |
-    |  | 2. 관련 시설 정보가 표시되어 있는 Info 팝업이 열린다. |
+    | Primary Actor | Student with inquiries about the shuttle bus or lost and found items |
+    | Precondition | All pop-ups are closed |
+    | Success End | An Info pop-up displaying related facility information opens |
+    | Trigger | Clicking the Info button at the top right of each page |
+    | Success Scenario | 1. User clicks the Info button. |
+    |  | 2. An Info pop-up with related facility information opens. |
 
 ## 4.2 User Stories
 
@@ -146,7 +150,7 @@ The “샤틀버스” app improves the quality of SNU shuttle bus users, by pro
 - So that: I can decide whether to use the late-night shuttle as my means of returning home, and when to use it.
 - Acceptance Criteria
     - Scenario 1: The user continuously updates the waiting queue status while preparing to return home.
-        - Given: Drop-off shuttle page.
+        - Given: Drop-off Shuttle page.
         - When: The user clicks the refresh button at the bottom of the screen.
         - Then: The updated waiting queue data is displayed on the screen.
 
@@ -157,7 +161,7 @@ The “샤틀버스” app improves the quality of SNU shuttle bus users, by pro
 - So that: I can determine which station to go to catch the shuttle and assess if I need to rush based on the bus's location.
 - Acceptance Criteria
     - Scenario: The user prepares to go to the building for the next class and continuously updates the shuttle's location.
-        - Given: The shuttle tracking page.
+        - Given: Circular Shuttle page.
         - When: The user clicks the refresh button at the bottom of the screen.
         - Then: The updated data on the shuttle's location is displayed on the app.
 
@@ -185,11 +189,11 @@ The “샤틀버스” app improves the quality of SNU shuttle bus users, by pro
 
 # 5. Non-functional Requirements
 
-- Congestion Update Latency: 셔틀버스 줄의 변동을 실시간으로 반영하기 위해 30초 이내로 업데이트 한다.
-- GPS Update Latency: 순환 셔틀의 위치는 10초 이내로 업데이트를 한다.
-- Scalability: 교내 셔틀의 사용자 수를 고려해 1000명의 동시 접속을 수용할 수 있는 서버를 사용해야한다.
-- Handling Out of Scope Problem: 교내 순환 셔틀이 루트를 벗어났을 때 앱에 표기되지 않도록 한다.
+- Congestion Update Latency: To reflect changes in the shuttle bus queue in real-time, updates are made within 30 seconds.
+- GPS Update Latency: The location of the circular shuttle is updated within 5 seconds.
+- Scalability: Considering the number of users of the campus shuttle, a server capable of accommodating 1,000 simultaneous connections should be used.
 
 # 6. User Interface Requirements
-<img width="1312" alt="Shattle_UI_Wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/90681024/54564461-e99c-4593-96ee-85861ae37178">
+
+<img width="1312" alt="Shattle_UI_Wireframe" src="https://github.com/snuhcs-course/swpp-2023-project-team-16/assets/107918576/42d6770e-e9ca-40ef-8c47-211d6afefc23">
 
